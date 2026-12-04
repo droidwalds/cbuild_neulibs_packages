@@ -1,0 +1,13 @@
+diff --git a/libswc/pointer.c b/libswc/pointer.c
+index ab23c3a..4dc68f3 100644
+--- a/libswc/pointer.c
++++ b/libswc/pointer.c
+@@ -86,7 +86,7 @@ swc_pointer_send_axis(uint32_t time, uint32_t axis, int32_t value120)
+ 		return;
+ 	}
+ 
+-	value = wl_fixed_from_double((double)value120 / 120.0);
++	value = wl_fixed_from_double((double)value120 * 10 / 120.0);
+ 
+ 	wl_resource_for_each(resource, &pointer->focus.active)
+ 	{
