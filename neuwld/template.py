@@ -31,7 +31,7 @@ def post_install(self):
     self.install_license("COPYING")
 
 
-@subpackage("neuwld-devel")
+@split("devel")
 def _(self):
     self.depends += [pkgname]
     return self.default_devel()
