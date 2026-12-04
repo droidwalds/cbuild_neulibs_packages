@@ -1,6 +1,6 @@
 pkgname = "neuswc"
 pkgver = "0_git20261029"
-_commit = "050726e3aa6f084512516e8d563fddbacb8dc2de"
+_commit = "0a80f1f8a1a0792c61eb74f42933ff09b95e7215"
 pkgrel = 0
 build_style = "meson"
 configure_args = [
@@ -24,7 +24,7 @@ pkgdesc = "Library for simple wayland compositors"
 license = "MIT"
 url = "https://git.sr.ht/~shrub900/neuswc"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "b98b96a1f8e37916da5a4072f91aa3e486091d19a3ab8fcbab5aacc78a6fe38e"
+sha256 = "84c0220c5a6e62cd0b7d97e2522d8502213764435c9a63d2112d0137d4ac6347"
 file_modes = {"usr/bin/swc-launch": ("root", "root", 0o4755)}
 
 
@@ -32,7 +32,7 @@ def post_install(self):
     self.install_license("LICENSE")
 
 
-@subpackage("neuswc-devel")
+@split("devel")
 def _(self):
     self.depends += [pkgname]
     return self.default_devel()
